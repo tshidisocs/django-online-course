@@ -1,0 +1,39 @@
+{% extends "onlinecourse/base.html" %}
+{% block title %}{{ course.name }} | OnlineCourse{% endblock %}
+{% block content %}
+<a class="text-decoration-none small" href="{% url 'onlinecourse:index' %}">All courses</a>
+<h1 class="display-6 fw-bold mt-3">{{ course.name }}</h1>
+<p class="lead text-secondary mb-4">{{ course.description }}</p>
+<section class="mb-5">
+<h2 class="h4 mb-3">Course lessons</h2>
+{% for lesson in course.lessons.all %}
+<article class="card mb-3"><div class="card-body p-4">
+<h3 class="h5">Lesson {{ forloop.counter }} · {{ lesson.title }}</h3>
+<p class="mb-0">{{ lesson.content }}</p></div></article>
+{% empty %}<p>No lessons yet.</p>{% endfor %}
+</section>
+<section class="card"><div class="card-body p-4">
+<h2 class="h3 mb-2">Course exam</h2>
+{% if enrolled %}
+<p class="text-secondary">Select all correct answers for each question, then submit your exam.</p>
+<form method="post" action="{% url 'onlinecourse:submit' course.id %}">{% csrf_token %}
+{% for question in questions %}
+<fieldset class="border rounded p-3 mb-3">
+<legend class="h6 mb-3">{{ forloop.counter }}. {{ question.question_text }} <span class="text-secondary">({{ question.grade }} points)</span></legend>
+{% for choice in question.choices.all %}
+<div class="form-check mb-2">
+<input class="form-check-input" type="checkbox" name="choice" id="choice-{{ choice.id }}" value="{{ choice.id }}">
+<label class="form-check-label" for="choice-{{ choice.id }}">{{ choice.choice_text }}</label>
+</div>
+{% endfor %}
+</fieldset>
+{% empty %}<p>No exam questions yet.</p>{% endfor %}
+{% if questions %}<button type="submit" class="btn btn-primary">Submit exam</button>{% endif %}
+</form>
+{% elif user.is_authenticated %}
+<form method="post" action="{% url 'onlinecourse:enroll' course.id %}">{% csrf_token %}<button class="btn btn-primary">Enroll to take exam</button></form>
+{% else %}
+<a class="btn btn-primary" href="{% url 'login' %}?next={{ request.path|urlencode }}">Sign in to enroll</a>
+{% endif %}
+</div></section>
+{% endblock %}

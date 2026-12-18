@@ -1,0 +1,21 @@
+{% extends "onlinecourse/base.html" %}
+{% block title %}Exam results | OnlineCourse{% endblock %}
+{% block content %}
+<a class="text-decoration-none small" href="{% url 'onlinecourse:course_details' course.id %}">Back to course</a>
+<h1 class="display-6 fw-bold mt-3 mb-2">Exam results</h1>
+<p class="text-secondary fs-5 mb-4">{{ course.name }}</p>
+<section class="card score-card mb-4"><div class="card-body p-4 p-md-5">
+<div class="row align-items-center g-3">
+<div class="col-md-8">{% if passed %}<div class="badge text-bg-success mb-2">Passed</div><h2 class="h2 fw-bold">Congratulations!</h2><p class="mb-0">You passed the exam. Great work!</p>{% else %}<div class="badge text-bg-warning mb-2">Try again</div><h2 class="h2 fw-bold">Keep learning</h2><p class="mb-0">Review your results and try the exam again.</p>{% endif %}</div>
+<div class="col-md-4 text-md-end"><div class="score">{{ grade|floatformat:0 }}%</div><p class="mb-0 fw-semibold">Score: {{ submission.score }} / {{ submission.total_points }} points</p><small class="text-secondary">Pass mark: 70%</small></div>
+</div></div></section>
+<h2 class="h4 mb-3">Question review</h2>
+{% for item in results %}
+<article class="card mb-3"><div class="card-body p-3">
+<div class="d-flex justify-content-between align-items-start gap-3"><h3 class="h6 mb-2">{{ forloop.counter }}. {{ item.question.question_text }}</h3>{% if item.correct %}<span class="badge text-bg-success">Correct</span>{% else %}<span class="badge text-bg-danger">Incorrect</span>{% endif %}</div>
+<p class="small mb-1">Your answer: {% for choice in item.selected_choices %}{{ choice.choice_text }}{% if not forloop.last %}; {% endif %}{% empty %}No answer selected{% endfor %}</p>
+<p class="small text-secondary mb-0">Correct answer: {% for choice in item.correct_choices %}{{ choice.choice_text }}{% if not forloop.last %}; {% endif %}{% endfor %}</p>
+</div></article>
+{% endfor %}
+<a class="btn btn-primary mt-2" href="{% url 'onlinecourse:course_details' course.id %}">Return to course</a>
+{% endblock %}

@@ -1,0 +1,11 @@
+:root { --bs-primary: #1767ad; --bs-body-color: #172b3b; }
+body { background: #f4f7fa; font-family: system-ui,-apple-system,"Segoe UI",sans-serif; }
+.navbar { background: #113754; min-height: 64px; }
+.navbar-brand { font-size: 1.35rem; font-weight: 750; letter-spacing: -.025em; }
+main.container { max-width: 940px; }
+.card { border: 1px solid #d8e2ea; border-radius: 12px; box-shadow: 0 4px 16px #23364c08; }
+.btn-primary { background: #1767ad; border-color: #1767ad; }
+.score-card { border-top: 4px solid #168348; background: #fff; }
+.score { font-size: 3rem; font-weight: 780; line-height: 1.05; color: #176e46; letter-spacing: -.04em; margin-bottom: 8px; }
+label { font-weight: 550; }
+form p input { display: block; width: 100%; padding: 9px; border: 1px solid #b4c6d4; border-radius: 6px; }
